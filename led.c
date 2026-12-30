@@ -8,12 +8,10 @@
 
 void Led_Init () {
 	IO1DIR=IO1DIR | LED0_bm | LED1_bm | LED2_bm | LED3_bm;
-	IO1SET=LED0_bm;
 }
 
-
 void LedOn (unsigned char ucLedIndeks) {
-	IO1CLR=LED0_bm | LED1_bm | LED2_bm | LED3_bm;
+	IO1CLR = LED0_bm | LED1_bm | LED2_bm | LED3_bm;
 	switch (ucLedIndeks) {
 		case 0:
 			IO1SET=LED0_bm;
@@ -32,6 +30,43 @@ void LedOn (unsigned char ucLedIndeks) {
 	}
 }
 
+void LedSet (unsigned char ucLedIndeks) {
+	switch (ucLedIndeks) {
+		case 0:
+			IO1SET=LED0_bm;
+			break;
+		case 1:
+			IO1SET=LED1_bm;
+			break;
+		case 2:
+			IO1SET=LED2_bm;
+			break;
+		case 3:
+			IO1SET=LED3_bm;
+			break;
+		case 4:
+			break;
+	}
+}
+
+void LedClr (unsigned char ucLedIndeks) {
+	switch (ucLedIndeks) {
+		case 0:
+			IO1CLR=LED0_bm;
+			break;
+		case 1:
+			IO1CLR=LED1_bm;
+			break;
+		case 2:
+			IO1CLR=LED2_bm;
+			break;
+		case 3:
+			IO1CLR=LED3_bm;
+			break;
+		case 4:
+			break;
+	}
+}
 
 enum ShiftDirection {LEFT, RIGHT};
 void LedStep(enum ShiftDirection eDirection){

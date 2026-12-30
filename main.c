@@ -17,8 +17,10 @@ void Led0Blink( void *pvParameters ){
 
 void Led0Blink2( void *pvParameters ){ 
 	while(1){ 
-		Led_Toggle(0); 
-		vTaskDelay(1000); 
+		LedSet(0); 
+		Delay(1000);
+		LedClr(0); 
+		vTaskDelay(1000);		
 	} 
 }
 
