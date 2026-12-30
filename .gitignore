@@ -1,0 +1,13 @@
+*.o
+*.d
+*.axf
+*.hex
+*.map
+*.lst
+*.lnp
+*.dep
+*.build_log.htm
+*.uvgui.*
+*.bak
+Objects/
+Listings/
