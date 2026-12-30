@@ -27,14 +27,14 @@ void Led0Blink2( void *pvParameters ){
 void Led1Blink( void *pvParameters ){ 
 	while(1){ 
 		Led_Toggle(1); 
-		Delay(50); 
+		vTaskDelay(50);
 	} 
 }
 
 int main(void){ 
 	Led_Init(); 
 	xTaskCreate(Led0Blink2, NULL , 100 , NULL, 2 , NULL ); 
-	xTaskCreate(Led1Blink, NULL , 100 , NULL, 2 , NULL ); 
+	xTaskCreate(Led1Blink, NULL , 100 , NULL, 1 , NULL ); 
 	vTaskStartScheduler(); 
 while(1); 
 }
